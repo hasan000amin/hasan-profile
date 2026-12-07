@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hasan000amin.github.io/hasan-profile/sitemap.xml
