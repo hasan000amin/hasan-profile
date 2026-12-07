@@ -1,16 +1,25 @@
 import * as THREE from 'three'
 
-/* Latar hero: jaringan partikel interaktif ("network") + satu wireframe
-   polyhedron yang berputar pelan. Cocok untuk Network Specialist.
+/* Latar 3D: jaringan partikel interaktif ("network") + satu objek khas
+   per halaman (varian). Cocok untuk Network Specialist.
    Dekoratif saja — tidak pernah boleh merusak halaman.
-   Dipanggil client-only dari onMounted; aman untuk SSR/prerender. */
+   Dipanggil client-only dari onMounted; aman untuk SSR/prerender.
+   - variant 'network': polyhedron icosahedron (Beranda, perilaku lama).
+   - variant 'torusknot': torus knot (Profil).
+   - variant 'floaters': beberapa octahedron melayang (Karya).
+   - variant 'atom': model atom — inti + cincin orbit (Pengajaran).
+   - variant 'rings': cincin sinyal mengembang + octahedron (Kontak).
+   `hero` boleh berupa elemen (mouse didengar di elemen itu) atau `window`
+   (untuk canvas fixed sepenuh viewport di halaman selain Beranda). */
 export function createNetworkScene(container, hero, opts = {}) {
   const density = opts.density === 'low' ? 'low' : 'full'
+  const variant = opts.variant || 'network'
   const COUNT = density === 'low' ? 70 : 150
-  const WITH_POLY = density !== 'low'
   const LINK_DIST = 1.9
   const MAX_EDGES = 600
   const BOUNDS = { x: 8, y: 4.2, zMin: -2.5, zMax: 0.5 }
+  const isWindow = hero === window
+  const variantSeed = { network: 0, torusknot: 1, floaters: 2, atom: 3, rings: 4 }[variant] ?? 0
 
   if (!container) return () => {}
 
@@ -37,8 +46,8 @@ export function createNetworkScene(container, hero, opts = {}) {
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100)
   camera.position.set(0, 0, 11)
 
-  /* Random deterministik: tampilan sama di setiap load. */
-  let seed = 20261207
+  /* Random deterministik: tampilan sama di setiap load (beda tiap varian). */
+  let seed = 20261207 + variantSeed * 7919
   function rnd() {
     seed = (seed * 16807) % 2147483647
     return (seed - 1) / 2147483646
@@ -138,11 +147,19 @@ export function createNetworkScene(container, hero, opts = {}) {
     lineGeo.attributes.position.needsUpdate = true
   }
 
-  /* ---- Polyhedron wireframe (cyan) + inti amber ---- */
-  let poly = null
-  let polyBaseY = 0.7
-  if (WITH_POLY) {
-    poly = new THREE.Mesh(
+  /* ---- Objek khas per varian ----
+     Setiap factory mengembalikan { place(viewW, viewH, narrow),
+     update(t, dt), dispose() }. */
+  function disposeGroup(group) {
+    group.traverse((o) => {
+      if (o.geometry) o.geometry.dispose()
+      if (o.material) o.material.dispose()
+    })
+    scene.remove(group)
+  }
+
+  function buildNetworkPoly() {
+    const poly = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1.5, 0),
       new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.26 })
     )
@@ -151,8 +168,217 @@ export function createNetworkScene(container, hero, opts = {}) {
       new THREE.MeshBasicMaterial({ color: 0xfbbf24, wireframe: true, transparent: true, opacity: 0.4 })
     )
     poly.add(core)
-    poly.userData.core = core
     scene.add(poly)
+    let baseY = 0.7
+    return {
+      place(_viewW, _viewH, narrow) {
+        if (narrow) {
+          poly.position.set(2.1, 3.1, 0)
+          poly.scale.setScalar(0.72)
+          baseY = 3.1
+        } else {
+          poly.position.set(5.4, 0.7, 0)
+          poly.scale.setScalar(1)
+          baseY = 0.7
+        }
+      },
+      update(t) {
+        poly.rotation.y += 0.0016
+        poly.rotation.x += 0.0009
+        core.rotation.y -= 0.0025
+        core.rotation.x += 0.0018
+        poly.position.y = baseY + Math.sin(t * 0.4) * 0.15
+      },
+      dispose() {
+        core.geometry.dispose()
+        core.material.dispose()
+        poly.geometry.dispose()
+        poly.material.dispose()
+        scene.remove(poly)
+      }
+    }
+  }
+
+  function buildTorusKnot() {
+    const group = new THREE.Group()
+    const knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.1, 0.34, 110, 16),
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.24 })
+    )
+    const core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.5, 0),
+      new THREE.MeshBasicMaterial({ color: 0xfbbf24, wireframe: true, transparent: true, opacity: 0.45 })
+    )
+    knot.add(core)
+    group.add(knot)
+    scene.add(group)
+    let baseY = 0
+    return {
+      place(viewW, viewH, narrow) {
+        group.position.set(narrow ? viewW * 0.28 : viewW * 0.4, narrow ? viewH * 0.3 : viewH * 0.1, 0)
+        group.scale.setScalar(narrow ? 0.62 : 1)
+        baseY = group.position.y
+      },
+      update(t) {
+        knot.rotation.y += 0.0016
+        knot.rotation.z += 0.0007
+        core.rotation.y -= 0.0025
+        group.position.y = baseY + Math.sin(t * 0.4) * 0.15
+      },
+      dispose() {
+        disposeGroup(group)
+      }
+    }
+  }
+
+  function buildFloaters() {
+    const group = new THREE.Group()
+    const defs = [
+      { fx: 0.36, fy: 0.18, size: 0.7, color: 0x22d3ee, sp: 0.0022, ph: 0 },
+      { fx: 0.43, fy: 0.0, size: 0.5, color: 0xfbbf24, sp: 0.003, ph: 1.4 },
+      { fx: 0.33, fy: -0.16, size: 0.6, color: 0x67e8f9, sp: 0.0018, ph: 2.6 },
+      { fx: 0.45, fy: 0.12, size: 0.42, color: 0x22d3ee, sp: 0.0026, ph: 3.8 },
+      { fx: 0.3, fy: -0.04, size: 0.48, color: 0xfbbf24, sp: 0.002, ph: 5.0 }
+    ]
+    const items = defs.map((d) => {
+      const mesh = new THREE.Mesh(
+        new THREE.OctahedronGeometry(d.size, 0),
+        new THREE.MeshBasicMaterial({ color: d.color, wireframe: true, transparent: true, opacity: 0.32 })
+      )
+      group.add(mesh)
+      return { mesh, ...d, baseX: 0, baseY: 0 }
+    })
+    scene.add(group)
+    return {
+      place(viewW, viewH, narrow) {
+        group.scale.setScalar(narrow ? 0.65 : 1)
+        for (const it of items) {
+          it.baseX = (narrow ? it.fx * 0.75 : it.fx) * viewW
+          it.baseY = narrow ? viewH * 0.28 + it.fy * viewH * 0.4 : it.fy * viewH
+          it.mesh.position.set(it.baseX, it.baseY, 0)
+        }
+      },
+      update(t) {
+        for (const it of items) {
+          it.mesh.rotation.y += it.sp
+          it.mesh.rotation.x += it.sp * 0.6
+          it.mesh.position.y = it.baseY + Math.sin(t * 0.5 + it.ph) * 0.18
+        }
+      },
+      dispose() {
+        disposeGroup(group)
+      }
+    }
+  }
+
+  function buildAtom() {
+    const group = new THREE.Group()
+    const nucleus = new THREE.Mesh(
+      new THREE.SphereGeometry(0.55, 24, 16),
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.4 })
+    )
+    group.add(nucleus)
+    const core = new THREE.Mesh(
+      new THREE.TetrahedronGeometry(0.3, 0),
+      new THREE.MeshBasicMaterial({ color: 0xfbbf24, wireframe: true, transparent: true, opacity: 0.5 })
+    )
+    group.add(core)
+    const ringDefs = [
+      { tiltX: 0.15, tiltY: 0.1, color: 0x22d3ee, speed: 0.55, phase: 0 },
+      { tiltX: 1.05, tiltY: 0.5, color: 0x67e8f9, speed: 0.42, phase: 2.1 },
+      { tiltX: -1.05, tiltY: -0.5, color: 0xfbbf24, speed: 0.65, phase: 4.2 }
+    ]
+    const rings = ringDefs.map((def) => {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.7, 0.014, 8, 120),
+        new THREE.MeshBasicMaterial({ color: def.color, transparent: true, opacity: 0.28 })
+      )
+      ring.rotation.set(def.tiltX, def.tiltY, 0)
+      const electron = new THREE.Mesh(
+        new THREE.SphereGeometry(0.13, 12, 8),
+        new THREE.MeshBasicMaterial({ color: def.color })
+      )
+      ring.add(electron)
+      group.add(ring)
+      return { ring, electron, ...def }
+    })
+    scene.add(group)
+    let baseY = 0
+    return {
+      place(viewW, viewH, narrow) {
+        group.position.set(narrow ? viewW * 0.28 : viewW * 0.4, narrow ? viewH * 0.3 : viewH * 0.1, 0)
+        group.scale.setScalar(narrow ? 0.62 : 1)
+        baseY = group.position.y
+      },
+      update(t) {
+        nucleus.rotation.y += 0.002
+        core.rotation.y -= 0.003
+        core.rotation.x += 0.002
+        for (const r of rings) {
+          const a = t * r.speed + r.phase
+          r.electron.position.set(Math.cos(a) * 1.7, Math.sin(a) * 1.7, 0)
+          r.ring.rotation.z += 0.0006
+        }
+        group.position.y = baseY + Math.sin(t * 0.4) * 0.12
+        group.rotation.y = Math.sin(t * 0.15) * 0.08
+      },
+      dispose() {
+        disposeGroup(group)
+      }
+    }
+  }
+
+  function buildRings() {
+    const group = new THREE.Group()
+    const center = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.55, 0),
+      new THREE.MeshBasicMaterial({ color: 0xfbbf24, wireframe: true, transparent: true, opacity: 0.5 })
+    )
+    group.add(center)
+    const CYCLE = 4
+    const ringDefs = [0, 1, 2].map((i) => {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1, 0.02, 8, 90),
+        new THREE.MeshBasicMaterial({ color: i === 2 ? 0xfbbf24 : 0x22d3ee, transparent: true, opacity: 0 })
+      )
+      group.add(ring)
+      return { ring, offset: i * (CYCLE / 3) }
+    })
+    scene.add(group)
+    let baseY = 0
+    return {
+      place(viewW, viewH, narrow) {
+        group.position.set(narrow ? viewW * 0.28 : viewW * 0.4, narrow ? viewH * 0.3 : viewH * 0.1, 0)
+        group.scale.setScalar(narrow ? 0.7 : 1)
+        baseY = group.position.y
+      },
+      update(t) {
+        center.rotation.y += 0.002
+        center.rotation.x += 0.0012
+        for (const r of ringDefs) {
+          const p = ((((t + r.offset) % CYCLE) + CYCLE) % CYCLE) / CYCLE
+          r.ring.scale.setScalar(0.35 + p * 1.9)
+          r.ring.material.opacity = (1 - p) * 0.4
+        }
+        group.position.y = baseY + Math.sin(t * 0.4) * 0.12
+      },
+      dispose() {
+        disposeGroup(group)
+      }
+    }
+  }
+
+  let extra = null
+  if (variant === 'network') {
+    if (density !== 'low') extra = buildNetworkPoly()
+  } else if (variant === 'torusknot') {
+    extra = buildTorusKnot()
+  } else if (variant === 'floaters') {
+    extra = buildFloaters()
+  } else if (variant === 'atom') {
+    extra = buildAtom()
+  } else if (variant === 'rings') {
+    extra = buildRings()
   }
 
   /* ---- Layout responsif ---- */
@@ -167,17 +393,7 @@ export function createNetworkScene(container, hero, opts = {}) {
     camera.updateProjectionMatrix()
     viewH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     viewW = viewH * camera.aspect
-    if (poly) {
-      if (w < 760) {
-        poly.position.set(2.1, 3.1, 0)
-        poly.scale.setScalar(0.72)
-        polyBaseY = 3.1
-      } else {
-        poly.position.set(5.4, 0.7, 0)
-        poly.scale.setScalar(1)
-        polyBaseY = 0.7
-      }
-    }
+    if (extra) extra.place(viewW, viewH, w < 760)
     syncLines()
     if (reduced) {
       try {
@@ -187,19 +403,29 @@ export function createNetworkScene(container, hero, opts = {}) {
   }
   layout()
 
-  /* ---- Interaksi mouse (di hero, bukan canvas) ---- */
+  /* ---- Interaksi mouse (di hero, atau di window untuk canvas fixed) ---- */
   const mouse = { x: 0, y: 0, active: false }
   function onMouseMove(ev) {
-    const r = hero.getBoundingClientRect()
-    mouse.x = ((ev.clientX - r.left) / Math.max(r.width, 1)) * 2 - 1
-    mouse.y = -(((ev.clientY - r.top) / Math.max(r.height, 1)) * 2 - 1)
+    if (isWindow) {
+      mouse.x = (ev.clientX / Math.max(window.innerWidth, 1)) * 2 - 1
+      mouse.y = -((ev.clientY / Math.max(window.innerHeight, 1)) * 2 - 1)
+    } else {
+      const r = hero.getBoundingClientRect()
+      mouse.x = ((ev.clientX - r.left) / Math.max(r.width, 1)) * 2 - 1
+      mouse.y = -(((ev.clientY - r.top) / Math.max(r.height, 1)) * 2 - 1)
+    }
     mouse.active = true
   }
   function onMouseLeave() {
     mouse.active = false
   }
-  hero.addEventListener('mousemove', onMouseMove)
-  hero.addEventListener('mouseleave', onMouseLeave)
+  if (isWindow) {
+    window.addEventListener('mousemove', onMouseMove)
+    document.addEventListener('mouseleave', onMouseLeave)
+  } else {
+    hero.addEventListener('mousemove', onMouseMove)
+    hero.addEventListener('mouseleave', onMouseLeave)
+  }
 
   /* ---- Loop animasi (dijeda saat tab tersembunyi / hero tak terlihat) ---- */
   let alive = true
@@ -227,7 +453,7 @@ export function createNetworkScene(container, hero, opts = {}) {
   }
   document.addEventListener('visibilitychange', updateRunning)
   let io = null
-  if ('IntersectionObserver' in window) {
+  if (!isWindow && 'IntersectionObserver' in window) {
     io = new IntersectionObserver(
       (entries) => {
         heroVisible = entries[0].isIntersecting
@@ -300,14 +526,8 @@ export function createNetworkScene(container, hero, opts = {}) {
     camera.position.y += (ty - camera.position.y) * 0.04
     camera.lookAt(0, 0, 0)
 
-    /* Polyhedron berputar pelan + mengambang */
-    if (poly) {
-      poly.rotation.y += 0.0016
-      poly.rotation.x += 0.0009
-      poly.userData.core.rotation.y -= 0.0025
-      poly.userData.core.rotation.x += 0.0018
-      poly.position.y = polyBaseY + Math.sin(t * 0.4) * 0.15
-    }
+    /* Objek khas varian */
+    if (extra) extra.update(t, dt)
 
     try {
       renderer.render(scene, camera)
@@ -329,8 +549,13 @@ export function createNetworkScene(container, hero, opts = {}) {
     alive = false
     stopLoop()
     window.removeEventListener('resize', layout)
-    hero.removeEventListener('mousemove', onMouseMove)
-    hero.removeEventListener('mouseleave', onMouseLeave)
+    if (isWindow) {
+      window.removeEventListener('mousemove', onMouseMove)
+      document.removeEventListener('mouseleave', onMouseLeave)
+    } else {
+      hero.removeEventListener('mousemove', onMouseMove)
+      hero.removeEventListener('mouseleave', onMouseLeave)
+    }
     document.removeEventListener('visibilitychange', updateRunning)
     if (io) io.disconnect()
     if (ro) ro.disconnect()
@@ -338,12 +563,7 @@ export function createNetworkScene(container, hero, opts = {}) {
     pointsMat.dispose()
     lineGeo.dispose()
     lineMat.dispose()
-    if (poly) {
-      poly.userData.core.geometry.dispose()
-      poly.userData.core.material.dispose()
-      poly.geometry.dispose()
-      poly.material.dispose()
-    }
+    if (extra) extra.dispose()
     dotTex.dispose()
     try {
       renderer.dispose()

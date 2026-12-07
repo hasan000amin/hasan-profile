@@ -9,8 +9,8 @@ export default defineNuxtConfig({
   app: {
     baseURL: '/hasan-profile/',
     head: {
-      htmlAttrs: { lang: 'id' },
-      title: 'Hasan Amin, S.T., M.Sc. — Fullstack Developer & Dosen',
+      htmlAttrs: { lang: 'en' },
+      title: 'Hasan Amin, S.T., M.Sc. — Fullstack Developer & Lecturer',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
@@ -18,48 +18,20 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Hasan Amin, S.T., M.Sc. — Fullstack Developer 10+ tahun di web development, IoT, dan keamanan sistem. Dosen di Universitas Pamulang, Remote Developer di PT. Sinergi Sarana Teknologi.'
+            'Hasan Amin, S.T., M.Sc. — Fullstack Developer with 10+ years of experience in web development, IoT, and system security. Lecturer at Universitas Pamulang, Remote Developer at PT. Sinergi Sarana Teknologi.'
         },
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Hasan Amin — Fullstack Developer' },
-        { property: 'og:title', content: 'Hasan Amin, S.T., M.Sc. — Fullstack Developer & Dosen' },
+        { property: 'og:title', content: 'Hasan Amin, S.T., M.Sc. — Fullstack Developer & Lecturer' },
         {
           property: 'og:description',
           content:
-            'Fullstack Developer 10+ tahun di web development, IoT, dan keamanan sistem. Dosen Universitas Pamulang, Remote Developer PT. Sinergi Sarana Teknologi.'
+            'Fullstack Developer with 10+ years of experience in web development, IoT, and system security. Lecturer at Universitas Pamulang, Remote Developer at PT. Sinergi Sarana Teknologi.'
         },
         { property: 'og:image', content: `${SITE_URL}/profile.jpg` },
         { property: 'og:url', content: `${SITE_URL}/` },
         { name: 'twitter:card', content: 'summary' },
         { name: 'twitter:image', content: `${SITE_URL}/profile.jpg` }
-      ],
-      script: [
-        {
-          type: 'application/ld+json',
-          innerHTML: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: 'Hasan Amin',
-            honorificSuffix: 'S.T., M.Sc.',
-            jobTitle: 'Fullstack Developer, Senior Software Developer, Dosen, Network Specialist',
-            url: `${SITE_URL}/`,
-            image: `${SITE_URL}/profile.jpg`,
-            email: 'hasan0amin@gmail.com',
-            address: { '@type': 'PostalAddress', addressLocality: 'Bandung', addressRegion: 'Jawa Barat', addressCountry: 'ID' },
-            worksFor: [
-              { '@type': 'Organization', name: 'Universitas Pamulang' },
-              { '@type': 'Organization', name: 'PT. Sinergi Sarana Teknologi' }
-            ],
-            sameAs: [
-              'https://blog.hasanamin.my.id/',
-              'https://github.com/hasan000amin',
-              'https://www.linkedin.com/in/hasan0amin/',
-              'https://www.instagram.com/hasan8amin/',
-              'https://www.tiktok.com/@hasan000amin',
-              'https://scholar.google.co.id/citations?user=3y2ASAEAAAAJ&hl=id'
-            ]
-          })
-        }
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/hasan-profile/favicon.svg' },
@@ -73,7 +45,22 @@ export default defineNuxtConfig({
     }
   },
   css: ['~/assets/css/main.css'],
-  modules: ['@nuxtjs/tailwindcss'],
+  modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n'],
+  i18n: {
+    strategy: 'prefix_except_default',
+    defaultLocale: 'en',
+    // Deteksi bahasa browser DIMATIKAN: kunjungan pertama selalu Inggris.
+    detectBrowserLanguage: false,
+    // baseUrl HANYA origin: useLocaleHead sudah menambahkan baseURL
+    // '/hasan-profile/' ke path saat membangun URL hreflang.
+    baseUrl: 'https://hasan000amin.github.io',
+    langDir: 'locales',
+    lazy: true,
+    locales: [
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+      { code: 'id', language: 'id-ID', name: 'Bahasa Indonesia', file: 'id.json' }
+    ]
+  },
   tailwindcss: {
     configPath: 'tailwind.config.js',
     // File CSS utama sudah dimuat lewat `css` di atas; jangan injeksi
@@ -85,7 +72,11 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/profil', '/karya', '/pengajaran', '/kontak']
+      routes: [
+        '/',
+ '/profil', '/karya', '/pengajaran', '/kontak',
+        '/id', '/id/profil', '/id/karya', '/id/pengajaran', '/id/kontak'
+      ]
     }
   }
 })

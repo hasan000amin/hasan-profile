@@ -1,9 +1,14 @@
 <template>
-  <div class="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
+  <div>
+    <!-- Latar Three.js: jaringan partikel + cincin sinyal (client-only) -->
+    <ClientOnly>
+      <PageThree variant="rings" />
+    </ClientOnly>
+    <div class="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
     <SectionHead
       code="kontak"
-      title="Kontak"
-      subtitle="Silakan hubungi untuk kolaborasi, penelitian, pengajaran, atau sekadar berdiskusi soal teknologi."
+      :title="$t('contact.title')"
+      :subtitle="$t('contact.subtitle')"
     />
 
     <div class="grid gap-6 lg:grid-cols-2">
@@ -16,7 +21,7 @@
             :href="`mailto:${profile.email}`"
             class="rounded-lg bg-cyan-400 px-5 py-3 font-mono text-sm font-bold text-slate-950 transition hover:bg-cyan-300 hover:shadow-glow"
           >
-            Kirim Email →
+            {{ $t('contact.sendEmail') }}
           </a>
           <button
             class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-5 py-3 font-mono text-sm font-bold text-slate-200 transition hover:border-cyan-400/60 hover:text-cyan-300"
@@ -26,31 +31,31 @@
               <rect x="9" y="9" width="12" height="12" rx="2" />
               <path stroke-linecap="round" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
             </svg>
-            {{ copied ? 'Tersalin ✓' : 'Salin Alamat' }}
+            {{ copied ? $t('contact.copied') : $t('contact.copy') }}
           </button>
         </div>
-        <p v-if="copied" class="mt-3 font-mono text-xs text-green-400">Alamat email disalin ke clipboard.</p>
+        <p v-if="copied" class="mt-3 font-mono text-xs text-green-400">{{ $t('contact.copiedMsg') }}</p>
       </div>
 
       <!-- Lokasi -->
       <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-8">
-        <p class="font-mono text-xs font-bold uppercase tracking-widest text-slate-500">// lokasi</p>
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-slate-500">// {{ $t('profile.locationLabel') }}</p>
         <p class="mt-4 flex items-start gap-3 text-xl font-bold text-slate-100">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-1 h-6 w-6 shrink-0 text-cyan-400">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11z" />
             <circle cx="12" cy="10" r="2.5" />
           </svg>
-          {{ profile.location }}
+          {{ $t('location') }}
         </p>
         <p class="mt-3 leading-relaxed text-slate-400">
-          Berbasis di Bandung, Jawa Barat. Bekerja remote untuk PT. Sinergi Sarana Teknologi dan mengajar di Universitas Pamulang.
+          {{ $t('contact.locationText') }}
         </p>
       </div>
     </div>
 
     <!-- Sosial -->
     <section class="mt-12">
-      <h3 class="font-mono text-sm font-bold uppercase tracking-widest text-amber-400">// find_me — sosial</h3>
+      <h3 class="font-mono text-sm font-bold uppercase tracking-widest text-amber-400">{{ $t('contact.socialTitle') }}</h3>
       <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <a
           v-for="s in profile.socials"
@@ -71,25 +76,14 @@
         </a>
       </div>
     </section>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { profile } from '~/utils/profile'
 
-const SITE = 'https://hasan000amin.github.io/hasan-profile'
-
-useSeoMeta({
-  title: 'Kontak — Hasan Amin, S.T., M.Sc.',
-  description: `Hubungi Hasan Amin di ${profile.email}. Berbasis di ${profile.location}. Tersedia juga di GitHub, LinkedIn, Instagram, TikTok, dan Google Scholar.`,
-  ogTitle: 'Kontak — Hasan Amin, S.T., M.Sc.',
-  ogDescription: `Hubungi Hasan Amin di ${profile.email}. Berbasis di ${profile.location}.`,
-  ogUrl: `${SITE}/kontak/`,
-  ogType: 'website'
-})
-useHead({
-  link: [{ rel: 'canonical', href: `${SITE}/kontak/` }]
-})
+usePageSeo({ path: '/kontak', titleKey: 'contact.seoTitle', descKey: 'contact.seoDescription' })
 
 const copied = ref(false)
 let copyTimer

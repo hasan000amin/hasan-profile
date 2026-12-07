@@ -1,24 +1,14 @@
 // Data profil Hasan Amin — disalin dari hasanamin.my.id (Des 2026).
-// Jangan ubah fakta/nama/tahun di sini; tampilan yang memakai data ini
-// tinggal membaca dari file ini.
+// Hanya fakta yang TIDAK bergantung bahasa di sini (nama, tahun, institusi,
+// judul, URL, angka, level). Semua string tampilan yang bergantung bahasa
+// (bio, label, deskripsi, peran) ada di locales/en.json & locales/id.json
+// dan diakses lewat $t / tm('...') dengan `key` di bawah ini.
+// Jangan ubah fakta/nama/tahun di sini.
 
 export const profile = {
   name: 'Hasan Amin',
   suffix: 'S.T., M.Sc.',
-  roles: ['Fullstack Developer', 'Dosen', 'Network Specialist'],
-  tagline: 'Fullstack Developer, Senior Software Developer, Dosen, Network Specialist',
   email: 'hasan0amin@gmail.com',
-  location: 'Bandung, Jawa Barat',
-  shortBio:
-    'Fullstack Developer 10+ tahun di web development, IoT, dan keamanan sistem. Software Developer di STT Duta Bangsa 2014–2024, Remote Developer di PT. Sinergi Sarana Teknologi sejak 2019, Dosen Tetap di Universitas Pamulang sejak 2024.',
-  fullBio:
-    'Lulusan S1 Teknik Informatika STT Duta Bangsa (2019) dan S2 Teknik Informatika President University (2023). Mengembangkan berbagai SIM (Perpustakaan, Praktikum, Stock, Repository, Fuel Management, Wisuda), portal akademik, solusi IoT, serta berpengalaman di keamanan sistem dan penetration testing. Tersertifikasi Asesor BNSP Network Administrator (2025), CCNA, dan IELTS.',
-  stats: [
-    { value: '10+', label: 'Tahun Pengalaman' },
-    { value: '6+', label: 'Aplikasi Dibangun' },
-    { value: '3', label: 'Peran Aktif' },
-    { value: '2', label: 'Sertifikasi' }
-  ],
   socials: [
     { label: 'Blog', href: 'https://blog.hasanamin.my.id/', handle: 'blog.hasanamin.my.id', icon: 'globe' },
     { label: 'GitHub', href: 'https://github.com/hasan000amin', handle: 'hasan000amin', icon: 'github' },
@@ -29,61 +19,65 @@ export const profile = {
   ]
 }
 
+export const stats = [
+  { value: '10+', key: 'years' },
+  { value: '6+', key: 'apps' },
+  { value: '3', key: 'roles' },
+  { value: '2', key: 'certs' }
+]
+
 export const education = [
   {
+    key: 's2',
     degree: 'S2 Teknik Informatika',
     school: 'President University',
-    period: '2019–2023',
-    note: 'Magister Teknik Informatika'
+    period: '2019–2023'
   },
   {
+    key: 's1',
     degree: 'S1 Teknik Informatika',
     school: 'STT Duta Bangsa',
-    period: '2014–2019',
-    note: 'Sarjana Teknik Informatika'
+    period: '2014–2019'
   }
 ]
 
 // "Quest log" — pengalaman kerja
 export const experience = [
   {
-    role: 'Dosen Tetap',
+    key: 'lecturer',
     org: 'Universitas Pamulang',
     period: '2024–sekarang',
-    status: 'active',
-    desc: 'Dosen S1 Sistem Komputer — mengampu Jaringan Komputer, Praktikum Jaringan, Cloud Computing, dan Keamanan Komputer.'
+    status: 'active'
   },
   {
-    role: 'Remote Developer',
+    key: 'remote',
     org: 'PT. Sinergi Sarana Teknologi',
     period: 'Mar 2019–sekarang',
-    status: 'active',
-    desc: 'Pengembangan aplikasi web dan sistem informasi secara remote.'
+    status: 'active'
   },
   {
-    role: 'Software Developer',
+    key: 'stt',
     org: 'STT Duta Bangsa',
     period: '2014–2024',
-    status: 'done',
-    desc: 'Membangun berbagai SIM dan portal akademik: Perpustakaan, Praktikum, Stock, Repository, Fuel Management, dan Wisuda.'
+    status: 'done'
   }
 ]
 
 export const certifications = [
   {
-    title: 'Asesor Kompetensi Network Administrator',
+    key: 'bnsp',
     issuer: 'BNSP',
     year: '2025',
     level: 'Legendary'
   },
   {
-    title: 'CCNA Routing & Switching',
+    key: 'ccna',
     issuer: 'Cisco Academy',
     year: '2019',
     level: 'Epic'
   },
   {
-    title: 'IELTS English Course',
+    key: 'ielts',
     issuer: 'President University',
     year: '—',
     level: 'Rare'
@@ -91,11 +85,11 @@ export const certifications = [
 ]
 
 export const organizations = [
-  { title: 'Ketua Pelaksana Webinar Internasional', org: 'Universitas Pamulang', year: '2025' }
+  { key: 'webinar', org: 'Universitas Pamulang', year: '2025' }
 ]
 
 export const awards = [
-  { title: 'Piagam Juara Harapan 1', org: 'DPMD Kab. Bekasi', year: '2018' }
+  { key: 'dpmd', org: 'DPMD Kab. Bekasi', year: '2018' }
 ]
 
 // Level XP adalah interpretasi tampilan (stack favorit = Laravel, React.js,
@@ -130,24 +124,13 @@ export const skills = {
   ]
 }
 
-export const coreSkills = [
-  'Jaringan Komputer',
-  'Cloud Computing',
-  'Keamanan Sistem',
-  'IoT',
-  'SIM',
-  'Ubuntu Server',
-  'Network Admin',
-  'Fullstack Dev'
-]
-
 export const apps = [
-  { name: 'SIM Perpustakaan', year: '2016', tag: 'Sistem Informasi' },
-  { name: 'SIM Praktikum', year: '2017', tag: 'Sistem Informasi' },
-  { name: 'SIM Stock', year: '2019', tag: 'Sistem Informasi' },
-  { name: 'SIM Repository', year: '2020', tag: 'Sistem Informasi' },
-  { name: 'Fuel Management', year: '2020', tag: 'Sistem Informasi' },
-  { name: 'SIM Wisuda', year: '2023', tag: 'Sistem Informasi' }
+  { key: 'library', name: 'SIM Perpustakaan', year: '2016' },
+  { key: 'practicum', name: 'SIM Praktikum', year: '2017' },
+  { key: 'stock', name: 'SIM Stock', year: '2019' },
+  { key: 'repository', name: 'SIM Repository', year: '2020' },
+  { key: 'fuel', name: 'Fuel Management', year: '2020' },
+  { key: 'graduation', name: 'SIM Wisuda', year: '2023' }
 ]
 
 export const publications = [
@@ -178,7 +161,7 @@ export const publications = [
     year: '2026',
     authors: 'MAA Fathurohman, H Amin',
     citations: 0,
-    badge: 'Terbaru'
+    isLatest: true
   }
 ]
 
@@ -187,7 +170,6 @@ export const scholar = { citations: 10, hIndex: 2 }
 export const research = [
   {
     title: 'Analisis Sentimen Ulasan Pengguna J&T Menggunakan Metode Support Vector Machine dan Decision Tree',
-    type: 'Penelitian Mandiri',
     year: '2024'
   }
 ]
@@ -211,16 +193,11 @@ export const pkm = [
 ]
 
 export const teaching = [
-  { course: 'Jaringan Komputer', sks: 3 },
-  { course: 'Praktikum Jaringan', sks: 3 },
-  { course: 'Cloud Computing', sks: 3 },
-  { course: 'Keamanan Komputer', sks: 3 }
+  { key: 'networks', sks: 3 },
+  { key: 'practicum', sks: 3 },
+  { key: 'cloud', sks: 3 },
+  { key: 'security', sks: 3 }
 ]
-
-export const teachingMeta = {
-  semester: 'Semester Genap 2024/2025',
-  program: 'S1 Sistem Komputer, Universitas Pamulang'
-}
 
 export const trainings = [
   { title: 'Workshop Ubuntu Server', org: 'Intra Training', year: '2017' },
