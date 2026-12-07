@@ -6,7 +6,7 @@
     </ClientOnly>
     <div class="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
     <SectionHead
-      code="karya"
+      :code="$t('work.code')"
       :title="$t('work.title')"
       :subtitle="$t('work.subtitle')"
     />

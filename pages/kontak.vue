@@ -6,7 +6,7 @@
     </ClientOnly>
     <div class="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
     <SectionHead
-      code="kontak"
+      :code="$t('contact.code')"
       :title="$t('contact.title')"
       :subtitle="$t('contact.subtitle')"
     />
@@ -83,6 +83,8 @@
 <script setup>
 import { profile } from '~/utils/profile'
 
+const { t } = useI18n()
+
 usePageSeo({ path: '/kontak', titleKey: 'contact.seoTitle', descKey: 'contact.seoDescription' })
 
 const copied = ref(false)
@@ -94,7 +96,7 @@ const copyEmail = async () => {
     copied.value = true
   } catch {
     // Fallback: pilih teks lewat prompt bila clipboard API tidak tersedia
-    window.prompt('Salin alamat email:', profile.email)
+    window.prompt(t('contact.copyPrompt'), profile.email)
     return
   }
   clearTimeout(copyTimer)

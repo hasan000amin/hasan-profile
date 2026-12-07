@@ -7,10 +7,10 @@
         <HeroThree />
       </ClientOnly>
       <!-- Overlay gelap tipis supaya teks tetap terbaca -->
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/25 to-slate-950/90" aria-hidden="true" />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/20 to-slate-950/85" aria-hidden="true" />
       <div class="relative z-10">
       <!-- Jendela terminal -->
-      <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-glow">
+      <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/65 shadow-glow">
         <!-- Title bar -->
         <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-900 px-4 py-3">
           <span class="h-3 w-3 rounded-full bg-red-500" />

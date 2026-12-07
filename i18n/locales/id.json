@@ -8,9 +8,11 @@
     "ielts": "IELTS English Course"
   },
   "contact": {
+    "code": "kontak",
     "copied": "Tersalin ✓",
     "copiedMsg": "Alamat email disalin ke clipboard.",
     "copy": "Salin Alamat",
+    "copyPrompt": "Salin alamat email:",
     "locationText": "Berbasis di Bandung, Jawa Barat. Bekerja remote untuk PT. Sinergi Sarana Teknologi dan mengajar di Universitas Pamulang.",
     "sendEmail": "Kirim Email →",
     "seoDescription": "Hubungi Hasan Amin di hasan0amin{'@'}gmail.com. Berbasis di Bandung, Jawa Barat. Tersedia juga di GitHub, LinkedIn, Instagram, TikTok, dan Google Scholar.",
@@ -29,6 +31,10 @@
     "Network Admin",
     "Fullstack Dev"
   ],
+  "educationDegrees": {
+    "s1": "S1 Teknik Informatika",
+    "s2": "S2 Teknik Informatika"
+  },
   "educationNotes": {
     "s1": "Sarjana Teknik Informatika",
     "s2": "Magister Teknik Informatika"
@@ -47,6 +53,11 @@
       "role": "Software Developer"
     }
   },
+  "experiencePeriods": {
+    "lecturer": "2024–sekarang",
+    "remote": "Mar 2019–sekarang",
+    "stt": "2014–2024"
+  },
   "footer": {
     "built": "Dibangun dengan Nuxt 3 & Tailwind CSS.",
     "nav": "// navigasi",
@@ -61,6 +72,7 @@
     "ctaTitle": "Punya proyek atau kolaborasi?",
     "ctaWork": "Lihat Karya →",
     "greeting": "Halo, saya",
+    "rolesFile": "peran.txt",
     "seoDescription": "Fullstack Developer 10+ tahun di web development, IoT, dan keamanan sistem. Dosen di Universitas Pamulang, Remote Developer di PT. Sinergi Sarana Teknologi.",
     "seoTitle": "Hasan Amin, S.T., M.Sc. — Fullstack Developer & Dosen",
     "skillsMore": "Lihat semua skill & XP bar →",
@@ -68,27 +80,28 @@
     "skillsTitle": "Keahlian Utama",
     "workMore": "Semua karya & publikasi →",
     "workSubtitle": "Sistem informasi yang dibangun untuk kampus dan organisasi — dari perpustakaan sampai wisuda.",
-    "workTitle": "Karya Unggulan",
-    "rolesFile": "peran.txt"
+    "workTitle": "Karya Unggulan"
   },
   "location": "Bandung, Jawa Barat",
   "nav": {
+    "ariaMain": "Navigasi utama",
+    "ariaMenu": "Buka menu",
+    "ariaMobile": "Navigasi mobile",
     "contact": "Kontak",
     "cta": "Hubungi",
     "home": "Beranda",
     "profile": "Profil",
     "teaching": "Pengajaran",
-    "work": "Karya",
-    "ariaMain": "Navigasi utama",
-    "ariaMobile": "Navigasi mobile",
-    "ariaMenu": "Buka menu"
+    "work": "Karya"
   },
   "orgs": {
     "webinar": "Ketua Pelaksana Webinar Internasional"
   },
+  "photoAlt": "Foto profil Hasan Amin",
   "profile": {
     "awardTitle": "// penghargaan",
     "certTitle": "// achievements — sertifikasi",
+    "code": "profil",
     "coreSkillsTitle": "Keahlian Utama",
     "eduTitle": "// pendidikan",
     "email": "Email",
@@ -117,6 +130,7 @@
   },
   "tagline": "Fullstack Developer, Senior Software Developer, Dosen, Network Specialist",
   "teaching": {
+    "code": "pengajaran",
     "courses": {
       "cloud": "Cloud Computing",
       "networks": "Jaringan Komputer",
@@ -148,6 +162,7 @@
     "appsTitle": "// aplikasi — sistem informasi",
     "citations": "sitasi",
     "cited": "dikutip",
+    "code": "karya",
     "latest": "Terbaru",
     "pkmTitle": "// pengabdian masyarakat (PKM)",
     "pubTitle": "// publikasi ilmiah",
@@ -158,6 +173,5 @@
     "seoTitle": "Karya — Hasan Amin, S.T., M.Sc.",
     "subtitle": "Aplikasi sistem informasi, publikasi ilmiah, penelitian, dan pengabdian masyarakat.",
     "title": "Karya"
-  },
-  "photoAlt": "Foto profil Hasan Amin"
+  }
 }

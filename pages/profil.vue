@@ -6,7 +6,7 @@
     </ClientOnly>
     <div class="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
     <SectionHead
-      code="profil"
+      :code="$t('profile.code')"
       :title="$t('profile.title')"
       :subtitle="$t('profile.subtitle')"
     />
@@ -43,7 +43,7 @@
       <div class="mt-5 grid gap-4 md:grid-cols-2">
         <article v-for="edu in education" :key="edu.key" class="card-lift rounded-xl border border-slate-800 bg-slate-900 p-6">
           <p class="font-mono text-xs text-cyan-300">{{ edu.period }}</p>
-          <h4 class="mt-2 text-lg font-bold text-slate-100">{{ edu.degree }}</h4>
+          <h4 class="mt-2 text-lg font-bold text-slate-100">{{ $t('educationDegrees.' + edu.key) }}</h4>
           <p class="mt-1 text-slate-400">{{ edu.school }}</p>
           <p class="mt-2 font-mono text-xs text-slate-500">{{ $t(`educationNotes.${edu.key}`) }}</p>
         </article>
@@ -61,7 +61,7 @@
           <div class="card-lift rounded-xl border border-slate-800 bg-slate-900 p-6">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h4 class="text-lg font-bold text-slate-100">{{ $t(`experience.${job.key}.role`) }}</h4>
-              <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-amber-300">{{ job.period }}</span>
+              <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-amber-300">{{ $t('experiencePeriods.' + job.key) }}</span>
             </div>
             <p class="mt-1 font-mono text-sm text-cyan-300">{{ job.org }}</p>
             <p class="mt-3 text-sm leading-relaxed text-slate-400">{{ $t(`experience.${job.key}.desc`) }}</p>

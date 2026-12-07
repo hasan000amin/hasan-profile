@@ -8,9 +8,11 @@
     "ielts": "IELTS English Course"
   },
   "contact": {
+    "code": "contact",
     "copied": "Copied ✓",
     "copiedMsg": "Email address copied to clipboard.",
     "copy": "Copy Address",
+    "copyPrompt": "Copy email address:",
     "locationText": "Based in Bandung, West Java. Working remotely for PT. Sinergi Sarana Teknologi and teaching at Universitas Pamulang.",
     "sendEmail": "Send Email →",
     "seoDescription": "Contact Hasan Amin at hasan0amin{'@'}gmail.com. Based in Bandung, West Java. Also on GitHub, LinkedIn, Instagram, TikTok, and Google Scholar.",
@@ -29,6 +31,10 @@
     "Network Admin",
     "Fullstack Dev"
   ],
+  "educationDegrees": {
+    "s1": "B.Eng. in Informatics Engineering",
+    "s2": "M.Sc. in Informatics Engineering"
+  },
   "educationNotes": {
     "s1": "Bachelor of Informatics Engineering",
     "s2": "Master of Informatics Engineering"
@@ -47,6 +53,11 @@
       "role": "Software Developer"
     }
   },
+  "experiencePeriods": {
+    "lecturer": "2024–present",
+    "remote": "Mar 2019–present",
+    "stt": "2014–2024"
+  },
   "footer": {
     "built": "Built with Nuxt 3 & Tailwind CSS.",
     "nav": "// navigation",
@@ -61,6 +72,7 @@
     "ctaTitle": "Have a project or collaboration in mind?",
     "ctaWork": "View My Work →",
     "greeting": "Hello, I'm",
+    "rolesFile": "roles.txt",
     "seoDescription": "Fullstack Developer with 10+ years of experience in web development, IoT, and system security. Lecturer at Universitas Pamulang, Remote Developer at PT. Sinergi Sarana Teknologi.",
     "seoTitle": "Hasan Amin, S.T., M.Sc. — Fullstack Developer & Lecturer",
     "skillsMore": "See all skills & XP bars →",
@@ -68,27 +80,28 @@
     "skillsTitle": "Core Skills",
     "workMore": "See all work & publications →",
     "workSubtitle": "Information systems built for campuses and organizations — from library to graduation.",
-    "workTitle": "Featured Work",
-    "rolesFile": "roles.txt"
+    "workTitle": "Featured Work"
   },
   "location": "Bandung, West Java",
   "nav": {
+    "ariaMain": "Main navigation",
+    "ariaMenu": "Open menu",
+    "ariaMobile": "Mobile navigation",
     "contact": "Contact",
     "cta": "Contact Me",
     "home": "Home",
     "profile": "Profile",
     "teaching": "Teaching",
-    "work": "Work",
-    "ariaMain": "Main navigation",
-    "ariaMobile": "Mobile navigation",
-    "ariaMenu": "Open menu"
+    "work": "Work"
   },
   "orgs": {
     "webinar": "Chief Organizer, International Webinar"
   },
+  "photoAlt": "Profile photo of Hasan Amin",
   "profile": {
     "awardTitle": "// awards",
     "certTitle": "// achievements — certifications",
+    "code": "profile",
     "coreSkillsTitle": "Core Skills",
     "eduTitle": "// education",
     "email": "Email",
@@ -117,6 +130,7 @@
   },
   "tagline": "Fullstack Developer, Senior Software Developer, Lecturer, Network Specialist",
   "teaching": {
+    "code": "teaching",
     "courses": {
       "cloud": "Cloud Computing",
       "networks": "Computer Networks",
@@ -148,6 +162,7 @@
     "appsTitle": "// apps — information systems",
     "citations": "citations",
     "cited": "cited",
+    "code": "work",
     "latest": "Latest",
     "pkmTitle": "// community service (PKM)",
     "pubTitle": "// scientific publications",
@@ -158,6 +173,5 @@
     "seoTitle": "Work — Hasan Amin, S.T., M.Sc.",
     "subtitle": "Information systems, scientific publications, research, and community service.",
     "title": "Work"
-  },
-  "photoAlt": "Profile photo of Hasan Amin"
+  }
 }

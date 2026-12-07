@@ -29,13 +29,11 @@ export const stats = [
 export const education = [
   {
     key: 's2',
-    degree: 'S2 Teknik Informatika',
     school: 'President University',
     period: '2019–2023'
   },
   {
     key: 's1',
-    degree: 'S1 Teknik Informatika',
     school: 'STT Duta Bangsa',
     period: '2014–2019'
   }
@@ -46,19 +44,16 @@ export const experience = [
   {
     key: 'lecturer',
     org: 'Universitas Pamulang',
-    period: '2024–sekarang',
     status: 'active'
   },
   {
     key: 'remote',
     org: 'PT. Sinergi Sarana Teknologi',
-    period: 'Mar 2019–sekarang',
     status: 'active'
   },
   {
     key: 'stt',
     org: 'STT Duta Bangsa',
-    period: '2014–2024',
     status: 'done'
   }
 ]
