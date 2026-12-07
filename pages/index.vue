@@ -1,7 +1,14 @@
 <template>
   <div>
     <!-- ============ HERO ============ -->
-    <section class="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+    <section class="relative mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+      <!-- Latar Three.js: jaringan partikel + polyhedron (client-only) -->
+      <ClientOnly>
+        <HeroThree />
+      </ClientOnly>
+      <!-- Overlay gelap tipis supaya teks tetap terbaca -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/25 to-slate-950/90" aria-hidden="true" />
+      <div class="relative z-10">
       <!-- Jendela terminal -->
       <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-glow">
         <!-- Title bar -->
@@ -97,6 +104,7 @@
           <p class="font-mono text-3xl font-extrabold text-cyan-300">{{ stat.value }}</p>
           <p class="mt-1 font-mono text-xs uppercase tracking-wider text-slate-400">{{ stat.label }}</p>
         </div>
+      </div>
       </div>
     </section>
 
