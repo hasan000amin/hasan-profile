@@ -84,7 +84,7 @@ export const organizations = [
 ]
 
 export const awards = [
-  { key: 'dpmd', org: 'DPMD Kab. Bekasi', year: '2018' }
+  { key: 'dpmd', year: '2018' }
 ]
 
 // Level XP adalah interpretasi tampilan (stack favorit = Laravel, React.js,

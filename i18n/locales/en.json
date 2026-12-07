@@ -1,4 +1,7 @@
 {
+  "awardOrgs": {
+    "dpmd": "DPMD Bekasi Regency"
+  },
   "awards": {
     "dpmd": "1st Runner-Up Certificate"
   },
@@ -41,7 +44,7 @@
   },
   "experience": {
     "lecturer": {
-      "desc": "Lecturer in the B.S. Computer Systems program — teaching Computer Networks, Network Practicum, Cloud Computing, and Computer Security.",
+      "desc": "Lecturer in the undergraduate Computer Systems program — teaching Computer Networks, Network Practicum, Cloud Computing, and Computer Security.",
       "role": "Full-time Lecturer"
     },
     "remote": {
@@ -64,7 +67,7 @@
     "roles": "Fullstack Developer · Lecturer · Network Specialist",
     "social": "// social"
   },
-  "fullBio": "Graduated with a B.S. in Informatics Engineering from STT Duta Bangsa (2019) and an M.S. in Informatics Engineering from President University (2023). Built various information systems (Library, Practicum, Stock, Repository, Fuel Management, Graduation), academic portals, and IoT solutions, with experience in system security and penetration testing. Certified BNSP Network Administrator Assessor (2025), CCNA, and IELTS.",
+  "fullBio": "Graduated with a B.Eng. in Informatics Engineering from STT Duta Bangsa (2019) and an M.Sc. in Informatics Engineering from President University (2023). Built various information systems (Library, Practicum, Stock, Repository, Fuel Management, Graduation), academic portals, and IoT solutions, with experience in system security and penetration testing. Certified BNSP Network Administrator Assessor (2025), CCNA, and IELTS.",
   "home": {
     "ctaButton": "Contact Me →",
     "ctaContact": "./contact",
@@ -141,7 +144,7 @@
     "ctaButton": "Go to the Contact Page →",
     "ctaComment": "// students & fellow lecturers",
     "ctaText": "For academic matters, supervision, or teaching collaboration, please reach out by email.",
-    "program": "B.S. Computer Systems, Universitas Pamulang",
+    "program": "B.S. in Computer Systems, Universitas Pamulang",
     "semester": "Even Semester 2024/2025",
     "seoDescription": "Courses taught by Hasan Amin in the B.S. Computer Systems program at Universitas Pamulang: Computer Networks, Network Practicum, Cloud Computing, and Computer Security.",
     "seoTitle": "Teaching — Hasan Amin, S.T., M.Sc.",

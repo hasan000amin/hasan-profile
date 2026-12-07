@@ -119,7 +119,7 @@
         <ul class="mt-4 space-y-3">
           <li v-for="award in awards" :key="award.key" class="text-sm leading-relaxed text-slate-300">
             <span class="font-semibold text-slate-100">{{ $t(`awards.${award.key}`) }}</span>
-            <span class="text-slate-500"> — {{ award.org }}, </span>
+            <span class="text-slate-500"> — {{ $t(`awardOrgs.${award.key}`) }}, </span>
             <span class="font-mono text-xs text-amber-300">{{ award.year }}</span>
           </li>
         </ul>
